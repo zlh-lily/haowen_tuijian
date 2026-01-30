@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} - 好文推荐{% endblock %}
+
+{% block content %}
+<div class="article-detail">
+    <a href="{{ url_for('index') }}" class="back-link">← 返回首页</a>
+    
+    <article class="detail-article">
+        <h1 class="detail-title">{{ article.title }}</h1>
+        
+        {% if article.quote %}
+        <div class="detail-quote">
+            <strong>{{ article.quote }}</strong>
+        </div>
+        {% endif %}
+        
+        {% if article.comment %}
+        <div class="detail-comment">
+            <h3 class="comment-title">黄叔点评</h3>
+            <p class="comment-content">{{ article.comment }}</p>
+        </div>
+        {% endif %}
+        
+        {% if article.content %}
+        <div class="detail-content">
+            <h3 class="content-title">文章内容</h3>
+            <div class="content-text">
+                {{ article.content|replace('\n', '<br>')|safe }}
+            </div>
+        </div>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}
+
+

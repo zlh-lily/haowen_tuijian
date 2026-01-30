@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 好文推荐{% endblock %}
+
+{% block content %}
+<div class="articles-list">
+    {% if articles %}
+        {% for article in articles %}
+        <article class="article-card" onclick="window.open('{{ url_for('detail', record_id=article.id) }}', '_blank')">
+            <h2 class="article-title">{{ article.title }}</h2>
+            
+            {% if article.quote %}
+            <div class="article-quote">
+                <strong>{{ article.quote }}</strong>
+            </div>
+            {% endif %}
+            
+            {% if article.comment %}
+            <div class="article-comment">
+                <span class="comment-label">黄叔点评：</span>{{ article.comment }}
+            </div>
+            {% endif %}
+            
+            {% if article.content %}
+            <div class="article-preview">
+                {{ article.content[:100] }}{% if article.content|length > 100 %}...{% endif %}
+            </div>
+            {% endif %}
+            
+            <div class="article-link">
+                点击查看全文 →
+            </div>
+        </article>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <p>暂无文章</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+
